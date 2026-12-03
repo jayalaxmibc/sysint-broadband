@@ -19,6 +19,8 @@
 ##########################################################################
 # Scripts having common utility functions
 
+echo "############################################### Executing utils.sh; Uptime = $(uptime); Mac = $(printf "%012X" $((0x$(deviceinfo.sh -cmac | tr -d ':') + 2)) | sed 's/../&:/g;s/:$//') ################"
+
 if [ -f /etc/device.properties ]; then
     source /etc/device.properties
 fi
@@ -70,6 +72,7 @@ Timestamp()
 # Get the MAC address of the machine
 getMacAddressOnly()
 {
+     echo "uptime; ##########getMacAddressOnly()"	
      if [ "$BOX_TYPE" = "HUB4" ] || [ "$BOX_TYPE" = "SR300" ] || [ "x$BOX_TYPE" = "xSR213" ] || [ "$BOX_TYPE" = "SE501" ] || [ "$BOX_TYPE" = "SCXF11BFL" ] || [ "$BOX_TYPE" == "XER2" ]; then
          #FEATURE_RDKB_WAN_MANAGER
          mac=`cat /sys/class/net/$WANINTERFACE/address | tr '[a-f]' '[A-F]' `
@@ -77,11 +80,12 @@ getMacAddressOnly()
             mac=$(sysevent get eth_wan_mac | tr '[a-f]' '[A-F]')
          fi
      elif [ "$BOX_TYPE" = "SCER11BEL" ]; then
-         mac=$(printf "%012X" $((0x$(deviceinfo.sh -cmac | tr -d ':') + 2)) | sed 's/../&:/g;s/:$//') 	     
+         mac=$(printf "%012X" $((0x$(deviceinfo.sh -cmac | tr -d ':') + 2)) | sed 's/../&:/g;s/:$//')
+         echo "############################################### Executing utils.sh 2nd time; Uptime = $(uptime); mac=$(printf "%012X" $((0x$(deviceinfo.sh -cmac | tr -d ':') + 2)) | sed 's/../&:/g;s/:$//') "
      else	
         mac=`cat /sys/class/net/$wan_interface/address | sed 's/://g' | tr '[a-f]' '[A-F]'`
      fi
-     echo $mac
+     echo "return mac : $mac"
 }
 
 # Get the SHA1 checksum
