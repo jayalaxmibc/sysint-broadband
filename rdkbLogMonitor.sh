@@ -300,6 +300,7 @@ bootup_tarlogs()
 	#dt may be epoc time at the time of sourceing.So defining again here.
 	dt=`date "+%m-%d-%y-%I-%M%p"`
 	echo_t "RDK_LOGGER: bootup_tarlogs"
+	echo_t "called()#######################  rdkbLogMonitor.sh called getMacAddressOnly bootup_tarlogs()"
 	MAC=`getMacAddressOnly`
 	#Remove old backup log files	
 	bootup_remove_old_backupfiles
@@ -441,7 +442,7 @@ bootup_upload()
                   syncLogs
                fi
             fi
-
+           echo_t "called()#######################  rdkbLogMonitor.sh called getMacAddressOnly bootup_upload()"
 	   macOnly=`getMacAddressOnly`
 	   fileToUpload=`ls | grep tgz`
 	   # This check is to handle migration scenario from /nvram to /nvram2

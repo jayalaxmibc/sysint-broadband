@@ -61,6 +61,7 @@ DCA_COMPLETED="/tmp/.dca_done"
 PING_PATH="/usr/sbin"
 ARM_LOGS_NVRAM2="/nvram2/logs/ArmConsolelog.txt.0"
 
+echo_t "called()####################### logfiles.sh called getMacAddressOnly"
 MAC=`getMacAddressOnly`
 HOST_IP=`getIPAddress`
 dt=`date "+%m-%d-%y-%I-%M%p"`
@@ -591,6 +592,7 @@ adjustPreserveCount()
 backupnvram2logs()
 {
 	destn=$1
+	echo_t "called()####################### logfiles.sh called getMacAddressOnly backupnvram2logs()"	
 	MAC=`getMacAddressOnly`
 	dt=`date "+%m-%d-%y-%I-%M%p"`
 	workDir=`pwd`
@@ -742,6 +744,7 @@ backupnvram2logs_on_reboot()
 	fi
 
 	destn=$TarCreatePath
+	echo_t "called()####################### logfiles.sh called getMacAddressOnly backupnvram2logs_on_reboot()"
 	MAC=`getMacAddressOnly`
 	dt=`date "+%m-%d-%y-%I-%M%p"`
 	workDir=`pwd`
@@ -833,6 +836,7 @@ backupAllLogs()
 	source=$1
 	destn=$2
 	operation=$3
+        echo_t "called()####################### logfiles.sh called getMacAddressOnly backupAllLogs()"	
 	MAC=`getMacAddressOnly`
 
 	dt=`date "+%m-%d-%y-%I-%M%p"`
@@ -1087,6 +1091,7 @@ compress_onboard_logs()
     echo_t "tar onboard logs to reduce size"
     echo "*.tgz" > $PATTERN_FILE
     dt=`date "+%m-%d-%y-%I-%M%p"`
+    echo_t "called()####################### logfiles.sh called getMacAddressOnly compress_onboard_logs()"
     MAC=`getMacAddressOnly`
     mkdir $dt
     for file in $file_list

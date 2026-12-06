@@ -70,12 +70,16 @@ Timestamp()
 # Get the MAC address of the machine
 getMacAddressOnly()
 {
+     echo "in #######################  utils.sh getMacAddressOnly() 1111111; Base MAC=== deviceinfo.sh -cmac"	
      if [ "$BOX_TYPE" = "HUB4" ] || [ "$BOX_TYPE" = "SR300" ] || [ "x$BOX_TYPE" = "xSR213" ] || [ "$BOX_TYPE" = "SE501" ] || [ "$BOX_TYPE" = "SCXF11BFL" ] || [ "$BOX_TYPE" == "XER2" ]; then
          #FEATURE_RDKB_WAN_MANAGER
          mac=`cat /sys/class/net/$WANINTERFACE/address | tr '[a-f]' '[A-F]' `
          if [ -z "$mac" ]; then
             mac=$(sysevent get eth_wan_mac | tr '[a-f]' '[A-F]')
          fi
+     elif [ "$BOX_TYPE" = "SCER11BEL" ]; then
+         mac=$(printf "%012X" $((0x$(deviceinfo.sh -cmac | tr -d ':') + 2)) | sed 's/../&:/g;s/:$//')
+         echo "in 11111111 ############################################### Executing utils.sh 2nd time; Uptime = $(uptime); mac=$(printf "%012X" $((0x$(deviceinfo.sh -cmac | tr -d ':') + 2)) | sed 's/../&:/g;s/:$//') "
      else	
         mac=`cat /sys/class/net/$wan_interface/address | sed 's/://g' | tr '[a-f]' '[A-F]'`
      fi
@@ -158,6 +162,7 @@ processCheck()
 
 getMacAddress()
 {
+    echo "in ####################### utils.sh  getMacAddressOnly() 2222222 Base MAC=== deviceinfo.sh -cmac "	
     if [ $BOX_TYPE = "XF3" ]; then                           
         mac=`dmcli eRT retv Device.DPoE.Mac_address`
     elif [ "$BOX_TYPE" = "XB6" ] || [ "$BOX_TYPE" = "TCCBR" ];then
@@ -165,6 +170,7 @@ getMacAddress()
     elif [ "$BOX_TYPE" = "VNTXER5" ] || [ "$BOX_TYPE" = "SCER11BEL" ] || [ "$BOX_TYPE" = "SCXF11BFL" ] || [ "$BOX_TYPE" == "XER2" ]; then
 	# XER5 base mac or ethwan mac can be retrived via below tr-181.
 	mac=`dmcli eRT retv Device.DeviceInfo.X_COMCAST-COM_CM_MAC`
+	echo " in getMacAddress() ####################### 2222222 MACC=$mac"
     elif [ "$BOX_TYPE" = "HUB4" ] || [ "$BOX_TYPE" = "SR300" ] || [ "x$BOX_TYPE" = "xSR213" ] || [ "$BOX_TYPE" = "SE501" ] || [ "$BOX_TYPE" = "WNXL11BWL" ]; then
         #FEATURE_RDKB_WAN_MANAGER
         mac=`cat /sys/class/net/$WANINTERFACE/address | tr '[a-f]' '[A-F]' `

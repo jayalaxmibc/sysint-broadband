@@ -71,6 +71,7 @@ URLENCODE_STRING=""
 
 PING_PATH="/usr/sbin"
 CURLPATH="/fss/gw"
+echo "####################### opsLogUpload.sh   getMacAddressOnly() has tiggered ------ Base MAC=== deviceinfo.sh -cmac "
 MAC=`getMacAddressOnly`
 timeRequested=`date "+%m-%d-%y-%I-%M%p"`
 timeToUpload=`date`

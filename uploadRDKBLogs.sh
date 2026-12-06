@@ -218,6 +218,7 @@ then
 fi
 
 # initialize the variables
+echo "####################### uploadRDKBLogs.sh   getMacAddressOnly() has tiggered ------ Base MAC=== deviceinfo.sh -cmac "
 MAC=`getMacAddressOnly`
 HOST_IP=`getIPAddress`
 dt=`date "+%m-%d-%y-%I-%M%p"`

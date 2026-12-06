@@ -63,6 +63,7 @@ else
 fi
 
 PING_PATH="/usr/sbin"
+echo "called()#######################  backupLogs.sh called getMacAddressOnly"
 MAC=`getMacAddressOnly`
 dt=`date "+%m-%d-%y-%I-%M%p"`
 LOG_FILE=$MAC"_Logs_$dt.tgz"
